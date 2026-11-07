@@ -1,0 +1,28 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
+	"id": "videowalrus-vogbeast",
+	"name": "Video Walrus VOG Beast",
+	"shortname": "VOG Beast",
+	"description": "Trigger and monitor clips in the VOG Beast soundboard",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/bitfocus/companion-module-videowalrus-vogbeast.git",
+	"bugs": "https://github.com/bitfocus/companion-module-videowalrus-vogbeast/issues",
+	"maintainers": [
+		{
+			"name": "Video Walrus Ltd",
+			"email": "richard@videowalrus.com"
+		}
+	],
+	"runtime": {
+		"type": "node26",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../src/main.js"
+	},
+	"legacyIds": [],
+	"manufacturer": "Video Walrus",
+	"products": ["VOG Beast"],
+	"keywords": ["audio", "soundboard", "playback", "wav", "vog", "sfx"]
+}
