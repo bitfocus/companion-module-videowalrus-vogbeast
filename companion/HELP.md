@@ -11,7 +11,7 @@ Buttons are numbered left-to-right, top-to-bottom, starting at 1, matching the s
 
 ### Actions
 
-- **Trigger button**: same as clicking it in the app. Follows that button's own setting (stop or restart when pressed again).
+- **Trigger button**: same as clicking it in the app. Follows that button's own setting (fade, stop or restart when pressed again).
 - **Play from start / Stop / Fade out button**
 - **Preview button**: plays to the app's local preview output only.
 - **Stop all / Fade out all**: fade time can be overridden, or 0 uses the app setting.

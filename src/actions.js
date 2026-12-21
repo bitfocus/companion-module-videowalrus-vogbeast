@@ -5,7 +5,7 @@ export function getActions(self) {
 	return {
 		trigger: {
 			name: 'Trigger button (as if pressed in the app)',
-			description: 'Follows the button’s own setting — stop or restart when pressed again',
+			description: 'Follows the button’s own setting — fade, stop or restart when pressed again',
 			options: [BUTTON],
 			callback: (a) => self.send('trigger', { button: btn(a) }),
 		},

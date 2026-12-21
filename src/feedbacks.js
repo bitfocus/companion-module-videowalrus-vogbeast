@@ -15,6 +15,7 @@ export function getFeedbacks(self) {
 			type: 'advanced',
 			name: 'Button colour from app',
 			description: 'Mirrors the button colour set in VOG Beast',
+			affectedProperties: ['bgcolor', 'color'],
 			options: [BUTTON],
 			callback: (fb) => {
 				const s = b(fb)

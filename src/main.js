@@ -80,7 +80,14 @@ export default class VogBeastInstance extends InstanceBase {
 			return
 		}
 		this.updateStatus(InstanceStatus.Connecting)
-		const ws = new WebSocket(`ws://${host}:${port}`, { handshakeTimeout: 4000 })
+		let ws
+		try {
+			ws = new WebSocket(`ws://${host}:${port}`, { handshakeTimeout: 4000 })
+		} catch (e) {
+			// e.g. a host containing a space is not a valid URL
+			this.updateStatus(InstanceStatus.BadConfig, `Invalid host: ${e.message}`)
+			return
+		}
 		this.ws = ws
 
 		ws.on('open', () => {
@@ -94,7 +101,7 @@ export default class VogBeastInstance extends InstanceBase {
 			} catch (e) {
 				return
 			}
-			if (msg.state) this.applyState(msg.state)
+			if (msg && typeof msg.state === 'object' && msg.state) this.applyState(msg.state)
 		})
 		ws.on('close', () => {
 			this.updateStatus(InstanceStatus.Disconnected)
@@ -125,7 +132,11 @@ export default class VogBeastInstance extends InstanceBase {
 	// ---- state -----------------------------------------------------------
 
 	applyState(state) {
-		this.state = { ...this.state, ...state }
+		// Ignore anything that isn't a list of button objects rather than crash on it.
+		const buttons = Array.isArray(state.buttons)
+			? state.buttons.filter((b) => b && typeof b === 'object')
+			: this.state.buttons
+		this.state = { ...this.state, ...state, buttons }
 		this.defineForCount(this.state.buttons.length)
 		this.definePresets()
 		this.updateVariables()
